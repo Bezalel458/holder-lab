@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for prof graham holder &middot; department of ophthalmology, nus</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the electrophysiology standards, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>ISCEV extended protocol for the S-cone ERG</i>, Perlman, Kondo, Chelva, Robson &amp; Holder, Documenta Ophthalmologica 140(2), 2020, pp. 95-101, and the ISCEV standard it extends.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">The protocol specifies stimulus and background precisely, and leaves averaging to the laboratory.<span class="sting">a non-detectable response is a statement about the noise floor, and the noise floor is a choice.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The extended protocol pins down flash strength, background luminance, spectral content and timing to a degree that makes results comparable between laboratories. That is the whole point of a standard and it is unusually well done.</p>
+          <p>The quantity it necessarily leaves open is how many sweeps get averaged, and that is what sets the noise floor. <em>Noise falls as the square root of the number of sweeps, so a laboratory averaging 20 sweeps and one averaging 400 have noise floors differing by a factor of four and a half.</em> A residual response that is confidently non-detectable at the first is comfortably recordable at the second.</p>
+          <p>For a healthy eye this is irrelevant, because the response is enormous compared to either floor. It matters precisely at the diagnostic boundary, which is where the S-cone ERG is used: distinguishing complete from incomplete dysfunction, and tracking whether a residual response is preserved in a degeneration. The next tab is a 2 microvolt residual against a realistic per-sweep noise level.</p>
+          <p>Reporting the noise floor alongside the response, which some laboratories do and most do not, would turn a categorical non-detectable into a quantitative upper bound. For gene therapy trials where a preserved residual is the endpoint, that distinction is the endpoint.</p>
+          <p class="why">the one parameter the standard leaves free is the one that decides a negative result.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">Confirming enhanced S-cone syndrome, and identifying On-bipolar dysfunction.<span class="sting">electrophysiology gives a direct functional readout. that is rarer than it sounds.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>What draws me to this area is that clinical visual electrophysiology does something imaging cannot. It localises dysfunction to a cell class by exploiting the physiology, rather than inferring it from structure, and it does so non-invasively.</p>
+          <p>The S-cone protocol is a clean example: a short-wavelength flash on a rod-saturating, L and M adapting background isolates a pathway by making the others unavailable, which is an experimental design embedded in a clinical test.</p>
+          <p>The engineering question underneath is how completely that isolation holds in a diseased eye. The adapting background is chosen to saturate rods and adapt L and M cones in <em>normal</em> retina, and a retina with altered photoreceptor ratios, which is exactly the population being tested, may not be adapted as intended.</p>
+          <p class="why">the isolation assumption is calibrated on normal retina and applied to abnormal retina.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Genotype-phenotype correlation in inherited retinal disease.<span class="sting">electrophysiological phenotypes are graded, and the grading is where the correlation lives or dies.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Tying an ERG phenotype to a genotype is the step that makes electrophysiology useful for the therapeutic pipeline, since it is how you decide who a treatment is for.</p>
+          <p>The statistical hazard is that electrophysiological phenotypes are often reduced to categories, normal, subnormal, non-detectable, and <em>categorising a continuous measurement throws away information and creates spurious thresholds</em>. Two patients either side of a cut point are treated as different in kind despite differing by a microvolt.</p>
+          <p>Where amplitude and implicit time are available as continuous variables, using them directly gives a substantially more powerful test of genotype association, and avoids the appearance of a threshold that is really a rounding rule. In a rare disease cohort, where n is small by definition, that power is not a luxury.</p>
+          <p class="why">in rare disease cohorts, categorising a continuous outcome is power you cannot afford to lose.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate working in R&amp;D at Siemens Healthineers. Clinical electrophysiology is signal processing applied to a clinical question, which is the combination I have been trying to find.</p>
+    <p class="lead">My own work has been on exactly that boundary: a final-year thesis estimating subject-specific haemodynamic response functions from noisy resting-state fMRI, and an automated diffusion pipeline at University Medical Center Groningen. Both are about recovering a small, structured signal from a large, unstructured one.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>a 2 microvolt residual, and how hard you looked</h2></div>
+    <p class="mine"><b>The same eye, with the same 2 microvolt residual response, recorded three times.</b> The only thing that changes is how many sweeps are averaged. The noise floor falls as the square root of that number. <span class="eq">&sigma;<sub>N</sub> = &sigma;<sub>1</sub> / &radic;N</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated ERG averaging showing a residual response emerging above the noise floor" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="sweeps">
+        <button id="n-20" aria-pressed="true">20 sweeps</button>
+        <button id="n-100" aria-pressed="false">100 sweeps</button>
+        <button id="n-400" aria-pressed="false">400 sweeps</button>
+      </span>
+      <span class="seg" role="group" aria-label="residual">
+        <button id="a-2" aria-pressed="true">residual 2.0 &micro;V</button>
+        <button id="a-0" aria-pressed="false">truly absent</button>
+      </span>
+      <span class="hint" id="hint">20 sweeps: the response is there, and it is indistinguishable from noise.</span>
+    </div>
+    <p class="caveat">Simulation of averaging against a noise floor, not a model of any recording system. A fixed response waveform is added to independent Gaussian noise on each sweep at a realistic per-sweep amplitude, then averaged. The response amplitude is recovered by least-squares fitting of the known waveform shape, and detection is declared when that fitted amplitude exceeds twice its own standard error. That is more generous than eyeballing the trace, which is the point: even a favourable criterion fails at low sweep counts.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>A non-detectable response is <strong>a statement about the recording, not only about the retina</strong>, and it is only interpretable alongside the noise floor it was declared against.</p>
+    <p>Because noise falls as the square root of sweeps, <strong>quadrupling the sweeps halves the floor</strong>, so the returns diminish quickly and the right number is a decision rather than a maximum.</p>
+    <p>The distinction matters at the diagnostic boundary, which is where these protocols are used: residual versus absent function in a degeneration, and complete versus incomplete dysfunction.</p>
+    <p>Reporting the noise floor converts a categorical negative into <strong>a quantitative upper bound</strong>, which is what a therapeutic trial with a preserved-residual endpoint actually needs.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>Signal-processing work on exactly this problem: subject-specific haemodynamic response estimation from noisy fMRI, where the signal is small and the noise is not white.</div></li>
+      <li><span>02</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort.</div></li>
+      <li><span>03</span><div>A biomedical engineering degree and current R&amp;D work, so the recording chain is not a black box to me.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the electrophysiology standards, and where I could contribute.","When is a <b>non-detectable</b> ERG actually non-detectable?","Four years of imaging pipelines and signal processing."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qFloor(); else if(qsel===1) qIso(); else qCat();
+  qx.globalAlpha=1; }
+function qFloor(){
+  lab(qx,qw*0.04,qh*0.13,"the floor falls as root N",col.ink,11);
+  const L=qw*0.16,R=qw*0.88,B=qh*0.80,T=qh*0.28; axes(qx,L,R,T,B);
+  qx.strokeStyle=col.accent; qx.lineWidth=2.4; qx.beginPath();
+  for(let i=0;i<=60;i++){ const t=i/60, N=1+t*399;
+    const x=L+(R-L)*t, y=T+(B-T)*(1/Math.sqrt(N));
+    i?qx.lineTo(x,y):qx.moveTo(x,y); }
+  qx.stroke();
+  const sy=T+(B-T)*0.18;
+  qx.strokeStyle=col.accent2; qx.setLineDash([4,3]);
+  qx.beginPath(); qx.moveTo(L,sy); qx.lineTo(R,sy); qx.stroke(); qx.setLineDash([]);
+  lab(qx,R-4,sy-8,"2 uV residual",col.accent2,10,"right");
+  lab(qx,qw*0.5,qh*0.93,"sweeps averaged",col.muted,10,"center");
+  lab(qx,qw*0.04,qh*0.22,"noise floor",col.muted,10);
+}
+function qIso(){
+  lab(qx,qw*0.04,qh*0.13,"isolation by adaptation",col.ink,11);
+  const y=qh*0.50;
+  chip(qx,qw*0.08,y-16,qw*0.20,32,"rods: saturated","");
+  chip(qx,qw*0.34,y-16,qw*0.22,32,"L/M: adapted","");
+  chip(qx,qw*0.62,y-16,qw*0.20,32,"S: responds","hot");
+  lab(qx,qw*0.04,qh*0.82,"calibrated on normal retina",col.muted,10);
+  lab(qx,qw*0.04,qh*0.90,"applied to abnormal retina",col.accent2,10);
+}
+function qCat(){
+  lab(qx,qw*0.04,qh*0.13,"a cut point is not a boundary",col.ink,11);
+  const L=qw*0.10,R=qw*0.92,y=qh*0.54;
+  qx.strokeStyle=col.rule; qx.beginPath(); qx.moveTo(L,y+qh*0.18); qx.lineTo(R,y+qh*0.18); qx.stroke();
+  const rr=rng(61), cut=L+(R-L)*0.48;
+  for(let i=0;i<60;i++){
+    const x=L+(R-L)*rr();
+    qx.fillStyle = x<cut?col.accent2:col.accent;
+    qx.globalAlpha=(.25+.75*qm)*0.65;
+    qx.beginPath(); qx.arc(x,y+(rr()-0.5)*qh*0.26,3,0,Math.PI*2); qx.fill();
+  }
+  qx.globalAlpha=.25+.75*qm;
+  qx.strokeStyle=col.ink; qx.setLineDash([4,3]);
+  qx.beginPath(); qx.moveTo(cut,qh*0.26); qx.lineTo(cut,qh*0.76); qx.stroke(); qx.setLineDash([]);
+  lab(qx,qw*0.5,qh*0.93,"amplitude",col.muted,10,"center");
+  lab(qx,cut+6,qh*0.24,"subnormal / non-detectable",col.ink,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, NSW=20, amp=2.0;
+const SIG1=45.0, PTS=180;
+let res={trace:[],floor:0,est:0,se:0,detect:false};
+function waveform(i){
+  const t=i/PTS;
+  const a=-Math.exp(-Math.pow((t-0.18)/0.055,2));
+  const b=1.35*Math.exp(-Math.pow((t-0.32)/0.085,2));
+  return a+b;
+}
+const TPL=[]; let TNORM=0;
+(function(){ for(let i=0;i<PTS;i++){ TPL.push(waveform(i)); TNORM+=TPL[i]*TPL[i]; }
+  TNORM=Math.sqrt(TNORM); })();
+function recompute(){
+  const r=rng(321);
+  const acc=new Array(PTS).fill(0);
+  for(let s=0;s<NSW;s++){
+    for(let i=0;i<PTS;i++) acc[i]+= amp*waveform(i) + gauss(r)*SIG1;
+  }
+  const tr=acc.map(v=>v/NSW);
+  // the averaged noise standard deviation, which is what a lab calls the noise floor
+  const floor=SIG1/Math.sqrt(NSW);
+  // least-squares fit of the known response shape: the amplitude and its standard error
+  let dot=0;
+  for(let i=0;i<PTS;i++) dot+=tr[i]*TPL[i];
+  const est=dot/(TNORM*TNORM);
+  const se=floor/TNORM;
+  res={trace:tr, floor:floor, est:est, se:se, detect: Math.abs(est) > 2*se};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.09,R=cw2*0.60,T=ch2*0.14,B=ch2*0.84, mid=(T+B)/2;
+  const sc=Math.max(6, Math.max.apply(null,res.trace.map(Math.abs))*1.15);
+  const Y=v=>mid-(B-T)/2*(v/sc);
+  cx.strokeStyle=col.rule; cx.setLineDash([3,3]);
+  cx.beginPath(); cx.moveTo(L,mid); cx.lineTo(R,mid); cx.stroke(); cx.setLineDash([]);
+  cx.globalAlpha=0.16; cx.fillStyle=col.accent2;
+  cx.fillRect(L,Y(2*res.floor),R-L,Math.abs(Y(-2*res.floor)-Y(2*res.floor)));
+  cx.globalAlpha=1;
+  cx.strokeStyle=col.accent; cx.lineWidth=1.8; cx.beginPath();
+  res.trace.forEach(function(v,i){ const x=L+(R-L)*(i/(PTS-1));
+    i?cx.lineTo(x,Y(v)):cx.moveTo(x,Y(v)); });
+  cx.stroke();
+  axes(cx,L,R,T,B);
+  lab(cx,L,T-10,"averaged response (uV)",col.muted,10);
+  lab(cx,(L+R)/2,B+22,"time after flash",col.muted,10,"center");
+  lab(cx,L+6,Y(2*res.floor)-8,"2x noise floor",col.accent2,10);
+  const rx=R+cw2*0.07;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.062,27))+"px "+MONO;
+  cx.fillStyle = res.detect?col.accent:col.accent2; cx.textBaseline="middle";
+  cx.fillText(res.detect?"recordable":"non-detectable", rx, T+26);
+  cx.restore();
+  lab(cx,rx,T+56,"noise floor "+res.floor.toFixed(2)+" uV",col.ink,10.5);
+  lab(cx,rx,T+76,"fitted "+res.est.toFixed(2)+" +/- "+res.se.toFixed(2)+" uV",col.muted,10);
+  lab(cx,rx,T+96,NSW+" sweeps averaged",col.muted,10);
+  lab(cx,rx,T+114,amp>0?"true residual 2.0 uV":"no response present",col.muted,10);
+  lab(cx,rx,T+140,"the retina never changed",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("n-20",NSW===20); press("n-100",NSW===100); press("n-400",NSW===400);
+  press("a-2",amp>0); press("a-0",amp===0);
+  recompute();
+  document.getElementById("hint").textContent =
+    NSW+" sweeps, "+(amp>0?"a real 2.0 uV residual":"no response at all")+": noise floor "+
+    res.floor.toFixed(2)+" uV, fitted amplitude "+res.est.toFixed(2)+" +/- "+res.se.toFixed(2)+
+    " uV, verdict "+(res.detect?"recordable":"non-detectable")+".";
+}
+document.getElementById("n-20").onclick=()=>{NSW=20;upd();};
+document.getElementById("n-100").onclick=()=>{NSW=100;upd();};
+document.getElementById("n-400").onclick=()=>{NSW=400;upd();};
+document.getElementById("a-2").onclick=()=>{amp=2.0;upd();};
+document.getElementById("a-0").onclick=()=>{amp=0;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
